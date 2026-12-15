@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "particle": "tradewind_horseshoes:block/farrier_station_side",
+  "down": "tradewind_horseshoes:block/farrier_station_bottom",
+  "up": "tradewind_horseshoes:block/farrier_station_top",
+  "north": "tradewind_horseshoes:block/farrier_station_front",
+  "south": "tradewind_horseshoes:block/farrier_station_front",
+  "east": "tradewind_horseshoes:block/farrier_station_side",
+  "west": "tradewind_horseshoes:block/farrier_station_side"
+ }
+}

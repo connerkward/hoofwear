@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = '2.0.0'
+group = 'io.github.connerkward.hoofwear'
+base { archivesName = 'tradewind_horseshoes-1.21.1-neoforge' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        server {
+            server()
+            gameDirectory = project.file('run')
+        }
+    }
+    mods { hoofwear { sourceSet sourceSets.main } }
+}
+
+dependencies {
+    // Tradewind Currency: the one currency seam (OPTIONAL at runtime, compileOnly; built locally from ../tradewind-currency: ./gw build).
+    // Standalone checkout: put the jar in libs/ and pass -PcurrencyJar=libs/tradewind-currency-neoforge-1.21.1-<v>.jar
+    compileOnly files(project.findProperty('currencyJar') ?: "../tradewind-currency/build/libs/tradewind-currency-neoforge-1.21.1-${currency_version}.jar")
+    // Icy's Better Horses (+ GeckoLib, which Icy's entity classes implement) are compile-time-only, fetched into libs/ by
+    // tools/fetch_icy.sh. Never committed or shipped (BML-1.0 assets).
+    compileOnly files('libs/icys-better-horses-2.1.8-neo-1.21.1.jar')
+    compileOnly files('libs/geckolib-neoforge-1.21.1-4.9.6.jar')
+    // Caravan Roads API (soft dependency: graph node owner + routes for travel stops). Stable-name API-only jar built by
+    // `(cd ../caravan-roads && ./gw apiJar)`; only touched at runtime when the caravanroads mod is loaded.
+    compileOnly files(project.findProperty('caravanApiJar') ?: '../caravan-roads/build/libs/caravanroads-api.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed'; exceptionFormat 'full' }
+}
+
+// Public variant (./gradlew build -Ppublish=true): no third-party-derived stable/barn templates and nothing that points at them
+// (village stable/hub NBT, their NOTICE files, the farrier stable spawn templates + pools, Village Expansion json), plus the LICENSE.
+// The default build (no flag) is unchanged: the private pack jar. See publish/publish.json export.jar_exclude (keep in sync).
+def publishBuild = (project.findProperty('publish') ?: 'false') == 'true'
+if (publishBuild) {
+    tasks.named('processResources', ProcessResources) {
+        exclude 'data/tradewind_horseshoes/structure/village/farrier_stable_*',
+                'data/tradewind_horseshoes/structure/village/stable_*',
+                'data/tradewind_horseshoes/structure/village/caravan_hub_*',
+                'data/tradewind_horseshoes/structure/village/farrier_villager_*',
+                'data/tradewind_horseshoes/structure/village/NOTICE-*',
+                'data/tradewind_horseshoes/worldgen/template_pool/village/farrier_villager_*',
+                'data/tradewind_horseshoes/vr_structures/**',
+                'data/tradewind_horseshoes/vr_structure_meta/**'
+        from(projectDir) { include 'LICENSE' }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'tradewind_horseshoes',
+            'Specification-Vendor': 'connerkward',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'connerkward'
+        ])
+    }
+}

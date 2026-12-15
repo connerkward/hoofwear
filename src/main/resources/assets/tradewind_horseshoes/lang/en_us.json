@@ -1,0 +1,11 @@
+{
+  "entity.tradewind_horseshoes.thrown_horseshoe": "Thrown Horseshoe",
+  "block.tradewind_horseshoes.farrier_station": "Farrier Station",
+  "item.tradewind_horseshoes.farrier_station": "Farrier Station",
+  "container.tradewind_horseshoes.farrier_station": "Farrier Station",
+  "container.tradewind_horseshoes.farrier_station.hint": "Repairs cost no XP",
+  "entity.minecraft.villager.tradewind_horseshoes.farrier": "Farrier",
+  "block.tradewind_horseshoes.inn_counter": "Inn Counter",
+  "item.tradewind_horseshoes.inn_counter": "Inn Counter",
+  "entity.minecraft.villager.tradewind_horseshoes.innkeeper": "Innkeeper"
+}

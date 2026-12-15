@@ -1,0 +1,15 @@
+{
+  "name": "tradewind_horseshoes:village/innkeeper_villager_plains",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "tradewind_horseshoes:village/innkeeper_villager_plains",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

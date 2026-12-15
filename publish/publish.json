@@ -1,0 +1,99 @@
+{
+  "mod_id": "tradewind_horseshoes",
+  "display_name": "Horseshoes for Icy's Better Horses",
+  "slug": "tradewind_horseshoes",
+  "summary": "Horseshoe wear, Farrier villager and Farrier Station, throwable horseshoes and village inns for Icy's Better Horses. Unofficial add-on.",
+  "license_id": "MIT",
+  "version_from": "build.gradle",
+  "jar": "build/libs/tradewind_horseshoes-1.21.1-neoforge-{version}.jar",
+  "public_build": [
+    "-Ppublish=true"
+  ],
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "equipment",
+    "game-mechanics"
+  ],
+  "curseforge_categories": [
+    "Armor, Tools, and Weapons"
+  ],
+  "dependencies": [
+    {
+      "name": "Icy's Better Horses",
+      "modrinth": "icys-better-horses",
+      "curseforge": "icys-better-horses",
+      "type": "required"
+    },
+    {
+      "name": "Improved Wagons for Icy",
+      "modrinth": "tradewind_wagons",
+      "curseforge": "tradewind_wagons",
+      "type": "optional"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/hoofwear",
+    "issues": "https://github.com/connerkward/hoofwear/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "curseforge": "publish/CURSEFORGE.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon-512.png"
+  },
+  "gallery": [
+    {
+      "file": "tradewind_horseshoes-01-farrier-and-horse.png",
+      "title": "The Farrier",
+      "description": "A Farrier villager at its Farrier Station, with an Icy's Better Horses horse waiting to be shod."
+    },
+    {
+      "file": "tradewind_horseshoes-02-farrier-station.png",
+      "title": "Farrier Station",
+      "description": "The Farrier Station: repairs worn horseshoes for no XP and is the Farrier's workstation."
+    },
+    {
+      "file": "tradewind_horseshoes-03-innkeeper-counter.png",
+      "title": "Innkeeper",
+      "description": "An Innkeeper behind the Inn Counter: pay for a night's rest on the road."
+    }
+  ],
+  "export": {
+    "exclude": [
+      "tools/canon/**",
+      "tools/gen_stable.py",
+      "tools/gen_stable_madnes.py",
+      "tools/gen_hub.py",
+      "tools/measure_stable.py",
+      "tools/publish.py",
+      "tools/verify/**",
+      "tools/viewer/**",
+      "tools/wear-gate-test.sh",
+      "src/main/resources/data/tradewind_horseshoes/structure/village/farrier_stable_*",
+      "src/main/resources/data/tradewind_horseshoes/structure/village/stable_*",
+      "src/main/resources/data/tradewind_horseshoes/structure/village/caravan_hub_*",
+      "src/main/resources/data/tradewind_horseshoes/structure/village/farrier_villager_*",
+      "src/main/resources/data/tradewind_horseshoes/structure/village/NOTICE-*",
+      "src/main/resources/data/tradewind_horseshoes/worldgen/template_pool/village/farrier_villager_*",
+      "src/main/resources/data/tradewind_horseshoes/vr_structures/**",
+      "src/main/resources/data/tradewind_horseshoes/vr_structure_meta/**",
+      "CHANGELOG.md",
+      "asset-gaps.md",
+      "build/**",
+      "run/**",
+      "libs/**",
+      ".gradle/**"
+    ],
+    "jar_exclude": [
+      "data/tradewind_horseshoes/structure/village/farrier_stable_*",
+      "data/tradewind_horseshoes/structure/village/stable_*",
+      "data/tradewind_horseshoes/structure/village/caravan_hub_*",
+      "data/tradewind_horseshoes/structure/village/farrier_villager_*",
+      "data/tradewind_horseshoes/structure/village/NOTICE-*",
+      "data/tradewind_horseshoes/worldgen/template_pool/village/farrier_villager_*",
+      "data/tradewind_horseshoes/vr_structures/*",
+      "data/tradewind_horseshoes/vr_structure_meta/*"
+    ]
+  }
+}

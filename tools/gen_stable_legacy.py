@@ -102,10 +102,10 @@ STYLES = {
 }
 
 # ---- host-palette override (2026-12-15, "attached buildings did not match the village palette"): every wood / stone / roof role of a
-# style that has its own palette comes from data/tradewind/palettes/<pal>.json (curated from tools/style-compat/census.json), not from the
+# style that has its own palette comes from tradewind-lib/src/main/resources/tradewind/palettes/<pal>.json (curated from tools/style-compat/census.json), not from the
 # hand-set rows above. tnt_* rows (no palette, no census; the pal_name fallback is only ground/path) stay hand-set.
 # CTOV variants without their own palette file use VARIANT_ROLES (top census picks, tools/style-compat/census.json ctov.<variant>.build).
-_PALDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'tradewind', 'palettes')
+_PALDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tradewind-lib', 'src', 'main', 'resources', 'tradewind', 'palettes')
 _PAL_OF = {'christmas': 'taiga', 'halloween': 'taiga', 'desert_oasis': 'desert', 'mesa_fortified': 'mesa', 'mushroom': 'plains', 'snowy_igloo': 'snowy',
            'savanna_na': 'savanna', 'jungle_tree': 'jungle', 'swamp_fortified': 'swamp', 'mountain_alpine': 'mountain', 'plains_fortified': 'plains',
            'taiga_fortified': 'taiga'}
@@ -116,11 +116,12 @@ VARIANT_ROLES = {   # planks, log, fence wood, roof wood-or-stone, stone
     'mesa_fortified': ('spruce', 'oak', 'spruce', 'smooth_red_sandstone', 'smooth_red_sandstone'),
     'mountain_alpine': ('dark_oak', 'spruce', 'dark_oak', 'dark_oak', 'stone_bricks'),
     'mushroom': ('spruce', 'oak', 'spruce', 'spruce', 'stone_bricks'),
-    'plains_fortified': ('spruce', 'oak', 'oak', 'spruce', 'stone_bricks'),
+    'plains_fortified': ('spruce', 'oak', 'oak', 'brick', 'stone_bricks'),   # roof: ctov plains_fortified is brick_stairs 314 / spruce 486 (census); red brick allowed here (Conner, 2026-12-16)
     'savanna_na': ('oak', 'acacia', 'spruce', 'spruce', 'stone_bricks'),
     'swamp_fortified': ('mangrove', 'mangrove', 'dark_oak', 'dark_oak', 'deepslate_bricks'),
     'taiga_fortified': ('spruce', 'spruce', 'spruce', 'spruce', 'deepslate_bricks'),
 }
+FAM['brick'] = ('bricks', 'brick_stairs', 'brick_slab')   # red clay brick: ONLY for host-matching roofs (ctov plains_fortified), Conner 2026-12-16
 FAM['deepslate_brick'] = ('deepslate_bricks', 'deepslate_brick_stairs', 'deepslate_brick_slab')
 _CUT = {'cut_sandstone': 'sandstone', 'cut_red_sandstone': 'red_sandstone'}   # no cut_* stairs/walls in vanilla
 
@@ -172,6 +173,19 @@ WALL_TOP = 4
 ROOF_Y = WALL_TOP + 1
 SX, SY, SZ = 9, ROOF_Y + 3, 9
 ENTR_Z = 4
+
+
+def style_tweak(b, style):
+    """ctov_beach (Conner, 2026-12-16, 'stable does not match town style'): the village's houses are stripped-jungle-log walls (census 784 of ~1200 wood blocks)
+    under dark spruce-brown roofs and spruce fences, not tan jungle planks. Walls above the ground layer: jungle_planks (y>=1) and stone walling (cut_sandstone/cobblestone/stone_bricks, y>=2, plinth stays) -> stripped_jungle_log (axis y);
+    roof stairs/slabs: jungle -> spruce. Other styles untouched."""
+    if style != 'ctov_beach': return b
+    snap = {pos: (b.palette[i][1], b.palette[i][2], nbt) for pos, (i, nbt) in b.blocks.items()}
+    for (x, y, z), (nm, pr, nbt) in snap.items():
+        if (nm == 'jungle_planks' and y >= 1) or (nm in ('cut_sandstone', 'cobblestone', 'stone_bricks') and y >= 2):   # stone plinth (y 0-1) stays, the walls above are log
+            b.set(x, y, z, 'stripped_jungle_log', {'axis': 'y'}, nbt)
+        elif nm in ('jungle_stairs', 'jungle_slab'): b.set(x, y, z, 'spruce' + nm[len('jungle'):], pr, nbt)
+    return b
 
 
 class Builder:

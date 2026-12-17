@@ -6,7 +6,7 @@ issueTrackerURL="https://github.com/connerkward/hoofwear/issues"
 [[mods]]
 modId="tradewind_horseshoes"
 version="${file.jarVersion}"
-displayName="Horseshoes for Icy's Better Horses"
+displayName="Better Horseshoes for Icy's Better Horses"
 displayURL="https://modrinth.com/mod/hoofwear"
 logoFile="icon.png"
 logoBlur=false
@@ -16,21 +16,21 @@ description='''
 Horseshoe wear (0-100), durability bar & tooltip, Anvil + Farrier Station repair, Farrier villager & village stables, throwable horseshoes, inns (Innkeeper, paid rest) and a travel stop registry for Icy's Better Horses.
 '''
 
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
 modId="neoforge"
 type="required"
 versionRange="[21.1,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
 modId="icys_better_horses"
 type="required"
 versionRange="[2.1.0,)"
@@ -39,7 +39,7 @@ side="BOTH"
 
 # Soft link to wagonwear: hoofwear publishes the cart-pull signal and the Farrier Station service registry that wagonwear uses.
 # BEFORE = hoofwear's API is loaded first. Neither mod needs the other.
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
 modId="tradewind_wagons"
 type="optional"
 versionRange="[0.3.0,)"
@@ -47,7 +47,7 @@ ordering="BEFORE"
 side="BOTH"
 
 # Soft link to Caravan Roads: travel stops record their owning graph node and can be queried along a route.
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
 modId="tradewind_caravan_roads"
 type="optional"
 versionRange="[2.0.0,)"
@@ -55,7 +55,7 @@ ordering="AFTER"
 side="BOTH"
 
 # Soft link: prices use Tradewind Currency when installed, else the [money] fallback item (emerald).
-[[dependencies.hoofwear]]
+[[dependencies.tradewind_horseshoes]]
     modId="tradewind_currency"
     type="optional"
     versionRange="[0.1.0,)"

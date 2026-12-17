@@ -1,8 +1,9 @@
 {
   "mod_id": "tradewind_horseshoes",
-  "display_name": "Horseshoes for Icy's Better Horses",
-  "slug": "tradewind_horseshoes",
-  "summary": "Horseshoe wear, Farrier villager and Farrier Station, throwable horseshoes and village inns for Icy's Better Horses. Unofficial add-on.",
+  "display_name": "Better Horseshoes for Icy's Better Horses",
+  "slug": "better-horseshoes-for-icys-better-horses",
+  "summary": "Horseshoes that wear with the miles, a Farrier villager who repairs them, throwable horseshoes and roadside inns for Icy's Better Horses. Unofficial add-on.",
+  "tagline": "Horseshoes that wear, a farrier to mend them, roadside inns",
   "license_id": "MIT",
   "version_from": "build.gradle",
   "jar": "build/libs/tradewind_horseshoes-1.21.1-neoforge-{version}.jar",
@@ -27,7 +28,7 @@
     },
     {
       "name": "Improved Wagons for Icy",
-      "modrinth": "tradewind_wagons",
+      "modrinth": "tradewind-wagons",
       "curseforge": "tradewind_wagons",
       "type": "optional"
     }
@@ -40,23 +41,24 @@
     "modrinth": "publish/MODRINTH.md",
     "curseforge": "publish/CURSEFORGE.md",
     "changelog": "publish/CHANGELOG.md",
-    "icon": "publish/icon-512.png"
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
   },
   "gallery": [
     {
       "file": "tradewind_horseshoes-01-farrier-and-horse.png",
       "title": "The Farrier",
-      "description": "A Farrier villager at its Farrier Station, with an Icy's Better Horses horse waiting to be shod."
+      "description": "A Farrier villager in a farrier shed with a saddled Icy's Better Horses horse beside him."
     },
     {
       "file": "tradewind_horseshoes-02-farrier-station.png",
       "title": "Farrier Station",
-      "description": "The Farrier Station: repairs worn horseshoes for no XP and is the Farrier's workstation."
+      "description": "The Farrier Station block, which repairs worn horseshoes for no XP, next to an anvil and grindstone."
     },
     {
       "file": "tradewind_horseshoes-03-innkeeper-counter.png",
       "title": "Innkeeper",
-      "description": "An Innkeeper behind the Inn Counter: pay for a night's rest on the road."
+      "description": "An Innkeeper behind the Inn Counter in a village tavern."
     }
   ],
   "export": {
@@ -95,5 +97,9 @@
       "data/tradewind_horseshoes/vr_structures/*",
       "data/tradewind_horseshoes/vr_structure_meta/*"
     ]
+  },
+  "curseforge": {
+    "project_id": 1878904,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/better-horseshoes-for-icys-better-horses"
   }
 }

@@ -1,6 +1,11 @@
-build/
+libs/
+!gradle/wrapper/gradle-wrapper.jar
 run/
-runs/
+build/
 .gradle/
-libs/*.jar
-*.log
+*.iml
+
+# gen_buildings tooling
+tools/.venv/
+tools/viewer/.serve-url
+tools/viewer/*.log
